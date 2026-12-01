@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package postflowx.webConnec.v1;
+
+service webGateway {
+    rpc ping(areyoudead) returns (noiamnot);
+}
+
+message areyoudead {
+    
+}
+
+message noiamnot {
+    bool status = 1;
+}

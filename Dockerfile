@@ -4,6 +4,8 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci
 COPY tsconfig.json ./
+COPY proto ./proto
+COPY ca ./ca
 COPY src ./src
 RUN npm run build
 
@@ -14,6 +16,8 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci --omit=dev
 COPY --from=build /app/dist ./dist
+COPY --from=build /app/proto ./proto
+COPY --from=build /app/ca ./ca
 COPY src/views ./views
 USER 10030
 EXPOSE 8080
