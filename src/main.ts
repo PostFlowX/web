@@ -13,11 +13,12 @@ await app.register(fastifyView, {
 
 //TODO: Server log machen
 app.get("/", async (_req, reply) => {
-  const server = await executePing();
-  console.log(server); //quick debug msg
+  const serverStatus = await executePing("DEST_IPCG_SERVER");
+  const dbStatus = await executePing("DEST_DATABASE");
+  console.log("Server", serverStatus, "DB", dbStatus); //quick debug msg
 
   return reply.view("index.ejs", {
-    status: { web: "ok", server, db: "unknown" }
+    status: { web: "ok", serverStatus, db: dbStatus }
   });
 });
 

@@ -32,9 +32,9 @@ const target = process.env.GRPC_TARGET ?? 'postflowx-server:50051'; //works via 
 const client = new webGateway(target, creds);  //creds
 
 //ping funktion
-export function executePing(): Promise <"up" | "down"> {
+export function executePing(dest: string): Promise <"up" | "down"> {
     return new Promise((resolve) => {
-        client.ping({}, (err: any, response: any) => {
+        client.ping({ dest: dest}, (err: any, response: any) => {
             resolve(!err && response?.status ? "up" : "down");
         });
     });

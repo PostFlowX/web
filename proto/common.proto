@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package postflowx.common.v1;
+
+enum Destinations {
+    DEST_UNSPECIFIED = 0;
+    DEST_IPCG_SERVER = 1;
+    DEST_DATABASE = 2;
+    DEST_WEBSERVER = 3;
+}
+
+enum ServerProcesses {
+    SP_CTRL = 0;
+    SP_WHDG = 1;
+    SP_EXEC = 2;
+    SP_FSHA = 3;
+    SP_PLMP = 4;
+}
